@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="week5_ex02_style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Image Gallery</h1>
+
+      <div class="filter-buttons">
+        <button class="active" onclick="showCategory('landscape', this)">
+          Landscapes
+        </button>
+        <button onclick="showCategory('portrait', this)">Portraits</button>
+        <button onclick="showCategory('architecture', this)">
+          Architecture
+        </button>
+      </div>
+    </header>
+
+    <main class="gallery-grid">
+      <!-- Landscapes -->
+      <div class="image-card landscape">
+        <img src="image(20).png" alt="Mountain landscape" />
+        <h2>Mountain View</h2>
+        <p class="tag">Landscape</p>
+        <div class="overlay">A beautiful mountain and waterfall landscape.</div>
+      </div>
+
+      <div class="image-card landscape">
+        <img src="image(21).png" alt="Lake landscape" />
+        <h2>Lake Sunset</h2>
+        <p class="tag">Landscape</p>
+        <div class="overlay">A peaceful lake with a colourful sunset.</div>
+      </div>
+
+      <div class="image-card landscape">
+        <img src="image(22).png" alt="Waterfall landscape" />
+        <h2>Waterfall</h2>
+        <p class="tag">Landscape</p>
+        <div class="overlay">A green landscape with a tall waterfall.</div>
+      </div>
+
+      <div class="image-card landscape">
+        <img src="image(23).png" alt="Flower field" />
+        <h2>Flower Hills</h2>
+        <p class="tag">Landscape</p>
+        <div class="overlay">A bright landscape with flowers and hills.</div>
+      </div>
+
+      <!-- Portraits -->
+      <div class="image-card portrait">
+        <img src="image(24).png" alt="Van Gogh portrait" />
+        <h2>Van Gogh</h2>
+        <p class="tag">Portrait</p>
+        <div class="overlay">A famous painted portrait of Van Gogh.</div>
+      </div>
+
+      <div class="image-card portrait">
+        <img src="image(25).png" alt="Mona Lisa portrait" />
+        <h2>Mona Lisa</h2>
+        <p class="tag">Portrait</p>
+        <div class="overlay">
+          The Mona Lisa is still regarded as one of the most popular paintings
+          to date. Curated by Leonardo Da Vinci, rumour has it the Mona Lisa
+          does not have eyebrows.
+        </div>
+      </div>
+
+      <div class="image-card portrait">
+        <img src="image(26).png" alt="The Last Supper" />
+        <h2>The Last Supper</h2>
+        <p class="tag">Portrait</p>
+        <div class="overlay">
+          Painted by Leonardo Da Vinci, this portriat shows Jesus and his 12
+          disciples gathered together for the last time.
+        </div>
+      </div>
+
+      <div class="image-card portrait">
+        <img src="image(27).png" alt="Starry Night" />
+        <h2>A Starry Night</h2>
+        <p class="tag">Portrait</p>
+        <div class="overlay">
+          A famous expressive painting with a night sky by Vincent Van Gogh.
+          This is Van Gogh's most popular art piece to date.
+        </div>
+      </div>
+
+      <!-- Architecture -->
+      <div class="image-card architecture">
+        <img src="image(28).png" alt="Sydney Opera House" />
+        <h2>Sydney Opera House</h2>
+        <p class="tag">Architecture</p>
+        <div class="overlay">
+          A creative and unique building design with unique shapes based in
+          Sydney, Australia.
+        </div>
+      </div>
+
+      <div class="image-card architecture">
+        <img src="image(29).png" alt="Burj Khalifa" />
+        <h2>Burj Khalifa</h2>
+        <p class="tag">Architecture</p>
+        <div class="overlay">
+          Based in Dubai, the Burj Khalifa is one of the tallest buildings in
+          the world.
+        </div>
+      </div>
+
+      <div class="image-card architecture">
+        <img src="image(30).png" alt="Taj Mahal" />
+        <h2>Taj Mahal</h2>
+        <p class="tag">Architecture</p>
+        <div class="overlay">
+          The Taj Mahal is a historic ivory-white marble building in Agra,
+          India.
+        </div>
+      </div>
+
+      <div class="image-card architecture">
+        <img src="image(31).png" alt="Manhattan Bridge" />
+        <h2>Manhattan Bridge</h2>
+        <p class="tag">Architecture</p>
+        <div class="overlay">
+          Located in New York City, the Manhattan Bridge boasts amazing city
+          views.
+        </div>
+      </div>
+    </main>
+
+    <script>
+      function showCategory(category, button) {
+        let cards = document.querySelectorAll(".image-card");
+        let buttons = document.querySelectorAll(".filter-buttons button");
+
+        cards.forEach((card) => {
+          if (card.classList.contains(category)) {
+            card.style.display = "grid";
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        button.classList.add("active");
+      }
+
+      showCategory(
+        "landscape",
+        document.querySelector(".filter-buttons button"),
+      );
+    </script>
+  </body>
+</html>
